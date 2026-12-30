@@ -1,0 +1,23 @@
+{
+ "hero": {
+  "title": "File:Letterpress reglets.jpg",
+  "creator": "Michellecornelison",
+  "source": "wikimedia",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Letterpress_reglets.jpg"
+ },
+ "cmyk": {
+  "title": "File:Blacha.offsetowa.pozytywowa.jpg",
+  "creator": "Julo",
+  "source": "wikimedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Blacha.offsetowa.pozytywowa.jpg"
+ },
+ "shop": {
+  "title": "File:Letterpress typefaces.jpg",
+  "creator": "Kyle Van Horn",
+  "source": "wikimedia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Letterpress_typefaces.jpg"
+ }
+}
