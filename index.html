@@ -11,6 +11,7 @@
 <meta property="og:description" content="Order your printing in four steps. See the proof before we print.">
 <meta property="og:image" content="https://jay87-jpg.github.io/inkhouse-print/img/hero.webp">
 <meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@60,800;60,900;100,400;100,600;100,800&display=swap" rel="stylesheet">
@@ -18,6 +19,7 @@
 <style>
 :root{--k:#1A1A1A;--paper:#FAFAF7;--c:#0093CB;--m:#D1006F;--y:#F4D800;--mute:#55534F;--line:#E2E0DA}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--k);font:400 19px/1.6 Anybody,system-ui,sans-serif;font-stretch:100%}
 img,svg{display:block;max-width:100%}
@@ -192,6 +194,33 @@ section{padding:clamp(72px,10vw,124px) 0}
 .faq summary::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:8px 0 0 var(--m);mix-blend-mode:multiply;transition:box-shadow .3s;flex:none;margin-right:8px}
 .faq details[open] summary::after{box-shadow:0 0 0 var(--m)}
 .faq details p{margin:0 0 22px;color:var(--mute);max-width:62ch}
+
+/* file check, deadline, company orders, reviews */
+.drop{margin-top:14px;border:2px dashed #C9C6BE;background:#fff;padding:18px;display:grid;gap:8px}
+.drop.ok{border-style:solid;border-color:var(--k);box-shadow:inset 6px 0 0 var(--c)}
+.drop.bad{border-style:solid;border-color:#A3004F;box-shadow:inset 6px 0 0 var(--m)}
+.drop label{font-weight:800;font-size:18px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;background:var(--k);color:#fff;cursor:pointer;justify-self:start}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop input:focus-visible+label{outline:3px solid var(--m);outline-offset:2px}
+.drop p{margin:0;font-size:16px;color:var(--mute)}
+.drop .fname{color:var(--k);font-weight:700;overflow-wrap:anywhere}
+.drop[hidden]{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.row2{grid-template-columns:1fr}}
+.tick{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;font-size:17px;cursor:pointer;min-height:44px}
+.tick input{width:26px;height:26px;accent-color:var(--k);flex:none}
+.fld[hidden]{display:none}
+.facts dd a{color:inherit}
+.reviews{background:var(--paper)}
+.proofs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:22px}
+.proofs li{background:#fff;border:2px solid var(--k);padding:24px;position:relative}
+.proofs li::before{content:"";position:absolute;left:-2px;right:-2px;top:-10px;height:8px;background:linear-gradient(90deg,var(--c) 0 33%,var(--m) 33% 66%,var(--y) 66%)}
+.proofs p{margin:0 0 12px;font-size:19px}
+.proofs b{font-size:16px}
+.proofs span{color:var(--mute);font-size:15px}
+footer details{flex-basis:100%}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff}
+footer details p{max-width:62ch;margin:4px 0 0}
 footer{background:var(--k);color:#BDB9AE;padding:32px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
@@ -265,11 +294,19 @@ footer a{color:#fff}
         <div class="opt"><input type="radio" name="design" id="d1" value="I have a ready design" checked><label for="d1"><strong>Yes, I have one</strong><span>You'll send it in the WhatsApp chat. A PDF works best.</span></label></div>
         <div class="opt"><input type="radio" name="design" id="d2" value="Please design it for me"><label for="d2"><strong>No, design it for me</strong><span>Tell us what it should say below.</span></label></div>
       </div>
+      <div class="drop" id="drop">
+        <input type="file" id="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.ai,.cdr,.psd,.eps,.svg,application/pdf,image/*">
+        <label for="file">Choose your design file</label>
+        <p id="fmsg">PDF works best. We check the file before printing.</p>
+      </div>
       <div class="fld"><label for="words">What should it say? <span>(optional)</span></label><textarea id="words" name="words" placeholder="Name, phone number, shop name, event date"></textarea></div>
     </fieldset>
 
-    <fieldset class="step"><legend><b>4</b>Your name</legend>
+    <fieldset class="step"><legend><b>4</b>Your name and date</legend>
       <div class="fld" style="margin-top:0"><label for="yn" class="sr">Your name</label><input id="yn" name="name" autocomplete="name" placeholder="So we know who the order is for"></div>
+      <div class="fld"><label for="by">Need it by <span>(optional)</span></label><input type="date" id="by" name="by"></div>
+      <label class="tick" for="co"><input type="checkbox" id="co" name="co"> It's for a company or a repeat order</label>
+      <div class="fld" id="cobox" hidden><label for="cname">Company name</label><input id="cname" name="cname" autocomplete="organization"></div>
     </fieldset>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   </form>
@@ -284,6 +321,7 @@ footer a{color:#fff}
         <div><dt>How many</dt><dd id="o-qty"></dd></div>
         <div><dt>Design</dt><dd id="o-des"></dd></div>
         <div><dt>Name</dt><dd id="o-name" class="empty">Not added yet</dd></div>
+        <div id="o-by-r" hidden><dt>Needed by</dt><dd id="o-by"></dd></div>
       </dl>
       <button class="send" type="submit" form="order">Send order on WhatsApp</button>
       <p class="smsg" id="smsg" role="status"></p>
@@ -332,7 +370,8 @@ footer a{color:#fff}
         <h2 id="v-h">Call or come by</h2>
         <a class="tel" href="tel:+918688670527">+91 86886 70527</a>
         <dl class="facts">
-          <div><dt>Where</dt><dd>Abids, Hyderabad</dd></div>
+          <div><dt>Where</dt><dd>Abids, Hyderabad. <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Abids%2C%20Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+          <div id="hours" hidden><dt>Counter open</dt><dd></dd></div>
           <div><dt>Orders</dt><dd>On WhatsApp, by phone or at the counter</dd></div>
         </dl>
         <div class="owner"><span class="mono" aria-hidden="true">IS</span><p><b>Imran Shaikh, runs Inkhouse</b>Send me your file and I'll tell you what will work best.</p></div>
@@ -341,17 +380,27 @@ footer a{color:#fff}
     </div>
   </section>
 
+  <section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+    <div class="wrap">
+      <h2 id="rv-h">Customers on the job</h2>
+      <p class="lede" id="rv-src" hidden><a href="#" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+      <ul class="proofs" id="rv-list"></ul>
+    </div>
+  </section>
+
   <section class="faq" aria-labelledby="q-h">
     <div class="wrap">
       <h2 id="q-h">Good to know</h2>
-      <details><summary>How long does printing take?</summary><p>It depends on the job and how many. We tell you the ready date with the proof.</p></details>
+      <details><summary>How long does printing take?</summary><p>It depends on the job and how many. Put the date you need it by in step 4 and we tell you with the proof if we can make it.</p></details>
+      <details><summary>Do you take company and bulk orders?</summary><p>Yes, ask. Tick "for a company" in step 4 and we reply with a quote for the quantity you need.</p></details>
       <details><summary>Can you design it for me?</summary><p>Yes. Pick "design it for me" in step 3 and tell us what it should say.</p></details>
       <details><summary>Can I see a sample of the paper?</summary><p>Yes. Come to the counter and feel the paper and card options before you order.</p></details>
       <details><summary>Do you print small numbers?</summary><p>Yes. Pick the closest number in step 2, or type your own.</p></details>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Inkhouse print shop, Abids, Hyderabad</span><span><a href="credits.html">Photo credits</a></span></div></footer>
+<footer><div class="wrap"><span>Inkhouse print shop, Abids, Hyderabad</span><span id="ig" hidden><a href="#" rel="noopener">Instagram</a></span><span id="gst" hidden></span><span><a href="credits.html">Photo credits</a></span>
+<details><summary>Privacy</summary><p>No ads, no tracking, no cookies. Your design file is checked on your own phone or computer and is never uploaded by this page. It reaches us only when you send it in WhatsApp. We use your files only to print your order.</p></details></div></footer>
 <script>
 (() => {
   const P = {
@@ -397,11 +446,18 @@ footer a{color:#fff}
     if (!qtyText()) return fail('Step 2: type how many you need.', $('qother'));
     if (!f.elements.name.value.trim()) return fail('Step 4: add your name.', f.elements.name);
     const p = P[val('prod')], words = f.elements.words.value.trim();
-    const text = `Hello Inkhouse, I would like to order:\n${p.n} (${p.size})\nHow many: ${qtyText()}\nDesign: ${val('design')}` + (words ? `\nIt should say: ${words}` : '') + `\nName: ${f.elements.name.value.trim()}`;
+    if (f.elements.co.checked && !f.elements.cname.value.trim()) return fail('Step 4: add the company name.', f.elements.cname);
+    const by = f.elements.by.value ? new Date(f.elements.by.value + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    const file = window.INK_FILE && val('design') === 'I have a ready design' ? window.INK_FILE : null;
+    const text = `Hello Inkhouse, I would like to order:\n${p.n} (${p.size})\nHow many: ${qtyText()}\nDesign: ${val('design')}` + (file ? `\nFile: ${file.name}` : '') + (words ? `\nIt should say: ${words}` : '') + (by ? `\nNeed it by: ${by}` : '') + (f.elements.co.checked ? `\nCompany: ${f.elements.cname.value.trim()} (please send a quote)` : '') + `\nName: ${f.elements.name.value.trim()}`;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text }).then(() => { m.classList.remove('err'); m.textContent = 'Shared. If you picked WhatsApp, the order and file are on their way.'; }).catch(() => {});
+      return;
+    }
     try { const all = JSON.parse(localStorage.getItem('inkhouse-orders') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('inkhouse-orders', JSON.stringify(all)); } catch (_) {}
     window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.classList.remove('err');
-    m.textContent = val('design') === 'I have a ready design' ? 'WhatsApp opened with your order. Attach your design file there, then press send.' : 'WhatsApp opened with your order. Press send there to finish.';
+    m.textContent = val('design') === 'I have a ready design' ? 'WhatsApp opened with your order. Attach your design file' + (file ? ' (' + file.name + ')' : '') + ' there, then press send.' : 'WhatsApp opened with your order. Press send there to finish.';
   });
   buildQty(); render();
 })();
@@ -438,6 +494,46 @@ const ids = { card: 'p1', flyer: 'p2', poster: 'p3', sticker: 'p4', banner: 'p5'
   // Show the shop photo section only when the shop adds photos.
   const ul = document.getElementById('shoppics');
   new MutationObserver(() => { if (!ul.hidden) document.getElementById('shopwrap').hidden = false; }).observe(ul, { attributes: true, attributeFilter: ['hidden'] });
+})();
+</script>
+<script>
+(() => {
+  // File check: type and size are checked here, the file itself stays on the device until it is shared.
+  const f = document.getElementById('order'), inp = document.getElementById('file'), box = document.getElementById('drop'), msg = document.getElementById('fmsg');
+  const OK = /\.(pdf|png|jpe?g|ai|cdr|psd|eps|svg)$/i;
+  const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  inp.addEventListener('change', () => {
+    const fl = inp.files[0]; window.INK_FILE = null; box.classList.remove('ok', 'bad');
+    if (!fl) { msg.textContent = 'PDF works best. We check the file before printing.'; return; }
+    msg.textContent = '';
+    const n = document.createElement('span'); n.className = 'fname'; n.textContent = fl.name + ' · ' + kb(fl.size);
+    if (!OK.test(fl.name)) { box.classList.add('bad'); msg.append(n, document.createElement('br'), 'We can\u2019t print this kind of file. Send a PDF, JPG, PNG, AI, CDR or PSD.'); return; }
+    box.classList.add('ok'); window.INK_FILE = fl;
+    const tip = fl.size > 100 * 1048576 ? 'This is a big file and may be slow to send. If it fails, bring it on a pen drive.' : /\.(png|jpe?g)$/i.test(fl.name) && fl.size < 300 * 1024 ? 'This picture is small and may print blurry. Send the original if you have it.' : 'Looks good. It goes with your order when you send it.';
+    msg.append(n, document.createElement('br'), tip);
+  });
+  // Only ask for the file when the customer has a design.
+  const sync = () => { box.hidden = (f.querySelector('[name=design]:checked') || {}).value !== 'I have a ready design'; };
+  f.querySelectorAll('[name=design]').forEach(r => r.addEventListener('change', sync)); sync();
+  const co = f.elements.co; co.addEventListener('change', () => { document.getElementById('cobox').hidden = !co.checked; if (co.checked) f.elements.cname.focus(); });
+  const by = f.elements.by, d = new Date(); by.min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  by.addEventListener('change', () => { const r = document.getElementById('o-by-r'); r.hidden = !by.value; if (by.value) document.getElementById('o-by').textContent = new Date(by.value + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); });
+})();
+(() => {
+  // Business details from owner.json. Each part stays hidden until it is filled in.
+  fetch('owner.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(o => {
+    if (!o) return;
+    const $ = id => document.getElementById(id);
+    if (o.instagram) { $('ig').querySelector('a').href = o.instagram; $('ig').hidden = false; }
+    if (o.gstin) { $('gst').textContent = 'GSTIN ' + o.gstin; $('gst').hidden = false; }
+    if (o.hours) { $('hours').querySelector('dd').textContent = o.hours; $('hours').hidden = false; }
+    if (o.googleMaps) $('map').href = o.googleMaps;
+    const rv = (o.reviews || []).filter(r => r && r.text);
+    rv.forEach(r => { const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'), sp = document.createElement('span');
+      p.textContent = '\u201C' + r.text + '\u201D'; b.textContent = r.name || 'Customer'; sp.textContent = r.source ? ', ' + r.source : ''; li.append(p, b, sp); $('rv-list').appendChild(li); });
+    if (o.googleReviews) { $('rv-src').querySelector('a').href = o.googleReviews; $('rv-src').hidden = false; }
+    if (rv.length || o.googleReviews) $('reviews').hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>
