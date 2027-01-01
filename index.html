@@ -225,7 +225,21 @@ footer{background:var(--k);color:#BDB9AE;padding:32px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.press .l{opacity:0!important}}
+
+/* motion round 2: product tiles are printed in by the four ink plates, the steps feed through, a SENT stamp lands on the ticket */
+.pgrid .mock{position:relative;overflow:hidden}
+.anim .pgrid .mock::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--k) 75%);transform-origin:right;transition:transform .8s cubic-bezier(.77,0,.175,1)}
+.anim .pgrid li.vis .mock::after{transform:scaleX(0)}
+.anim .pgrid li:nth-child(3n+2) .mock::after{transition-delay:.1s}.anim .pgrid li:nth-child(3n) .mock::after{transition-delay:.2s}
+.anim .how li{position:relative;border-top-color:transparent}
+.anim .how li::after{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.77,0,.175,1)}
+.anim .how li:nth-child(2)::after{background:var(--m)}.anim .how li:nth-child(3)::after{background:var(--y)}.anim .how li:nth-child(4)::after{background:#fff}
+.anim .how ol.vis li::after{transform:none}
+.anim .how ol.vis li:nth-child(2)::after{transition-delay:.3s}.anim .how ol.vis li:nth-child(3)::after{transition-delay:.6s}.anim .how ol.vis li:nth-child(4)::after{transition-delay:.9s}
+.ticket{position:relative}
+.stamp{position:absolute;right:18px;top:64px;padding:6px 14px;border:4px solid var(--m);color:var(--m);font-stretch:60%;font-weight:900;font-size:34px;letter-spacing:.04em;transform:rotate(-12deg);opacity:0;pointer-events:none;mix-blend-mode:multiply}
 </style>
+<script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -535,6 +549,15 @@ const ids = { card: 'p1', flyer: 'p2', poster: 'p3', sticker: 'p4', banner: 'p5'
     if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
+</script>
+<script>
+(()=>{// SENT stamp when the order goes to WhatsApp.
+const m=document.getElementById('smsg'),t=document.querySelector('.ticket');if(m&&t){const st=document.createElement('span');st.className='stamp';st.textContent='SENT';st.setAttribute('aria-hidden','true');t.appendChild(st);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new MutationObserver(()=>{const ok=m.textContent&&!m.classList.contains('err');if(!ok){st.style.opacity=0;return}st.style.opacity=.9;if(!rm)st.animate([{transform:'rotate(-12deg) scale(1.5)',opacity:0},{transform:'rotate(-12deg) scale(1)',opacity:.9}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})}).observe(m,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+const of=document.getElementById('order');['input','change'].forEach(t=>of.addEventListener(t,()=>{st.style.opacity=0}));}
+const h=document.documentElement;if(!h.classList.contains('anim'))return;const seen=(els,o)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),o||{threshold:.2});els.forEach(el=>io.observe(el))};
+seen([...document.querySelectorAll('.pgrid li')]);seen([document.querySelector('.how ol')]);})();
 </script>
 </body>
 </html>
